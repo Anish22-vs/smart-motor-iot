@@ -4,10 +4,33 @@ An ESP32-based condition-monitoring prototype for a DC motor. It measures electr
 
 ## Workflow
 
-1. **Measure.** The INA219 reads current and voltage, the MPU6050 reads acceleration, and the DHT11 reads temperature and humidity.
-2. **Evaluate.** The ESP32 checks the readings against thresholds, updates the health score and drives the LCD, buzzer and cooling fan.
-3. **Monitor and control.** The ESP32 serves a dashboard over Wi-Fi. With Blynk configured, it also sends cloud telemetry and accepts motor and fan commands.
-4. **Review the Firebase dashboard.** The separate Expo app displays live readings, history and controls when paired with a compatible Firebase backend.
+```mermaid
+flowchart TD
+    subgraph Sense["1. Measure motor conditions"]
+        INA["INA219<br/>Current and voltage"]
+        MPU["MPU6050<br/>Acceleration"]
+        DHT["DHT11<br/>Temperature and humidity"]
+    end
+
+    INA --> ESP["2. ESP32 firmware<br/>Check thresholds and update health score"]
+    MPU --> ESP
+    DHT --> ESP
+
+    ESP -->|"Status and actuator signals"| HW["LCD, buzzer, cooling fan,<br/>and motor relay"]
+    ESP -->|"Live readings and fault status"| Local["3. Local Wi-Fi dashboard"]
+    Local -->|"Motor, fan, and buzzer commands"| ESP
+    ESP -->|"Telemetry when configured"| Blynk["Blynk cloud"]
+    Blynk -->|"Motor and fan commands"| ESP
+
+    subgraph Demo["Separate Firebase dashboard demo"]
+        Device["Compatible device integration"] -->|"Telemetry and history"| Firebase["Firebase Realtime Database"]
+        Firebase -->|"Control commands"| Device
+        Firebase -->|"Live readings and history"| Expo["Expo dashboard"]
+        Expo -->|"Operator commands"| Firebase
+    end
+```
+
+The ESP32 handles fault checks and local alerts on the device. The bundled firmware supports local Wi-Fi and optional Blynk connectivity. Live operation of the Expo demo requires a compatible Firebase device integration.
 
 ## Hardware fault detection
 
