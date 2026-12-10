@@ -1,6 +1,6 @@
 # Smart Motor Monitor
 
-An ESP32-based condition-monitoring prototype for a DC motor. It measures electrical and environmental conditions, flags abnormal readings, and displays live status on a local dashboard.
+An ESP32 prototype that helps motor operators check readings, spot abnormal conditions and control the motor through a dashboard. We demonstrated live monitoring and remote control to a local motor owner.
 
 ## Workflow
 
@@ -30,7 +30,7 @@ flowchart TD
     end
 ```
 
-The ESP32 handles fault checks and local alerts on the device. The bundled firmware supports local Wi-Fi and optional Blynk connectivity. Live operation of the Expo demo requires a compatible Firebase device integration.
+The ESP32 handles fault detection and alerts on the device. It serves a local Wi-Fi dashboard and supports optional Blynk connectivity.
 
 ## Hardware fault detection
 
@@ -54,14 +54,7 @@ A phone or laptop on the motor's Wi-Fi network can display live readings, a heal
 
 ## Firebase dashboard demo
 
-The screenshots below show the Firebase-connected dashboard. The [Expo app](SmartMotorApp/README.md) reads telemetry and history from Firebase Realtime Database and writes operator commands there. Live operation requires a separate device integration that implements those database paths. The Arduino sketch in this repository uses Blynk for cloud connectivity.
-
-| App tab | What the operator can do |
-| --- | --- |
-| **Dashboard** | Check motor and relay state, health score, active fault and maintenance tip. View current, vibration, temperature, voltage, power and humidity together. |
-| **Controls** | Switch motor power through the relay, operate the cooling fan or activate the buzzer. |
-| **History** | Review earlier readings on time-series charts and compare them with the marked thresholds. |
-| **Settings** | Switch between English, తెలుగు (Telugu) and हिन्दी (Hindi), check ESP32 connection status and review alert limits. |
+The [Expo dashboard](SmartMotorApp/README.md) shows live telemetry, fault alerts and reading history, with controls for the motor, fan and buzzer. Live operation requires a device integration that reads and writes the expected Firebase paths.
 
 ### What a fault looks like
 
@@ -96,11 +89,8 @@ The Settings screen shows the three language options alongside the device connec
 4. On the same network, open the board's IP address in a browser. If the board falls back to hotspot mode, join **SmartMotor-AP** and open `http://192.168.4.1/`.
 5. To try the [standalone dashboard](iot/index.html), open it in a browser and select **Demo / Test Mode**, or enter your ESP32 IP address to connect to your device.
 
-## Project files
+## Source code
 
-| Path | Purpose |
-| --- | --- |
-| [esp32-firmware/](esp32-firmware/) | Arduino firmware, embedded dashboard, local API and Blynk integration |
-| [iot/](iot/) | Standalone HTML, CSS and JavaScript dashboard with test mode |
-| [SmartMotorApp/](SmartMotorApp/) | Expo app for the Firebase dashboard |
-| [docs/images/](docs/images/) | Bench-testing photo and dashboard screenshots |
+- [ESP32 firmware](esp32-firmware/)
+- [Standalone Wi-Fi dashboard](iot/)
+- [Expo dashboard](SmartMotorApp/)

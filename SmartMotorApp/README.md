@@ -4,12 +4,11 @@ The app subscribes to live readings and history in Firebase Realtime Database. I
 
 ## Run locally
 
+From the `SmartMotorApp` directory:
+
 ```sh
-cd SmartMotorApp
 npm ci
 npm run web
 ```
-
-For a mobile development session, run `npm start` and follow the Expo prompts.
 
 Set your Firebase project's client configuration in [src/firebase.js](src/firebase.js) for a live setup. The app expects telemetry at `motor/telemetry`, history at `motor/history` and control commands at `motor/commands`. A compatible device integration must write readings and apply commands. The [bundled Arduino sketch](../esp32-firmware/) uses Blynk.
