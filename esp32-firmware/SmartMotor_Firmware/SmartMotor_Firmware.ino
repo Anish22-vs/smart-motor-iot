@@ -11,12 +11,12 @@
 // ============================================================================
 // BLYNK IOT CONFIGURATION
 // ============================================================================
-#define BLYNK_TEMPLATE_ID "TMPL3Sa15d8Sd"
-#define BLYNK_TEMPLATE_NAME "Smart Motor Monitoring"
+#define BLYNK_TEMPLATE_ID "YOUR_TEMPLATE_ID"
+#define BLYNK_TEMPLATE_NAME "Smart Motor"
 
 // IMPORTANT: Replace this placeholder with your 32-character Device Auth Token from Blynk Console!
 // If this is left as "PASTE_YOUR_DEVICE_AUTH_TOKEN_HERE", Blynk will immediately disconnect with "Invalid auth token"!
-#define BLYNK_AUTH_TOKEN "9SKK7O-qh5QAagXD5vBNFcr7Jfg1DWVn"
+#define BLYNK_AUTH_TOKEN "YOUR_BLYNK_AUTH_TOKEN"
 
 #include <BlynkSimpleEsp32.h>
 
@@ -34,12 +34,12 @@ const char* EAP_USERNAME = "AP24110020114";
 const char* EAP_PASSWORD = "YOUR_PASSWORD";      
 
 // Wi-Fi Credentials for Internet Access
-const char* STANDARD_SSID = "project";        // Your Wi-Fi router or mobile hotspot SSID
-const char* STANDARD_PASS = "12345678";       // Password
+const char* STANDARD_SSID = "YOUR_WIFI_SSID";        // Your Wi-Fi router or mobile hotspot SSID
+const char* STANDARD_PASS = "YOUR_WIFI_PASSWORD";       // Password
 
 // Local Hotspot (Fallback)
 const char* AP_SSID = "SmartMotor-AP";
-const char* AP_PASS = "act12345";
+const char* AP_PASS = "CHANGE_ME_AP_PASSWORD";
 
 WebServer server(80);
 
@@ -73,8 +73,8 @@ const float ACCEL_CRITICAL_THRESH  = 18.0;   // m/s² -> Raised to 18.0 so norma
 const float ACCEL_BASELINE         = 9.806;  // Earth 1G gravity baseline
 
 // SMS & Blynk Alert Cooldowns
-const bool ENABLE_SMS_ALERTS        = true;
-const char* SMS_PHONE_NUMBER        = "7816053113";
+const bool ENABLE_SMS_ALERTS        = false;
+const char* SMS_PHONE_NUMBER        = "YOUR_PHONE_NUMBER";
 const char* FAST2SMS_API_KEY        = "YOUR_FAST2SMS_API_KEY";
 unsigned long lastSmsSentTime       = 0;
 const unsigned long SMS_COOLDOWN    = 60000UL;
@@ -555,7 +555,7 @@ void setup() {
   // Explicitly point Blynk to modern Blynk IoT cloud server on port 80
   Blynk.config(BLYNK_AUTH_TOKEN, "blynk.cloud", 80);
 
-  if (String(BLYNK_AUTH_TOKEN) == "PASTE_YOUR_DEVICE_AUTH_TOKEN_HERE") {
+  if (String(BLYNK_AUTH_TOKEN) == "YOUR_BLYNK_AUTH_TOKEN") {
     Serial.println("\n**************************************************************");
     Serial.println(">>> ERROR: BLYNK_AUTH_TOKEN IS STILL THE PLACEHOLDER!");
     Serial.println(">>> Replace 'PASTE_YOUR_DEVICE_AUTH_TOKEN_HERE' with your real token!");
@@ -615,7 +615,7 @@ void loop() {
       unsigned long currentM = millis();
       if (currentM - lastBlynkReconnectAttempt >= 10000UL) {
         lastBlynkReconnectAttempt = currentM;
-        if (String(BLYNK_AUTH_TOKEN) != "PASTE_YOUR_DEVICE_AUTH_TOKEN_HERE") {
+        if (String(BLYNK_AUTH_TOKEN) != "YOUR_BLYNK_AUTH_TOKEN") {
           Serial.println("[Blynk] Attempting to reconnect to blynk.cloud...");
           Blynk.connect(3000);
         }
