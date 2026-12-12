@@ -1,4 +1,4 @@
-# Smart Motor Monitor
+# IoT-Based Predictive Maintenance and Fault Detection System for Industrial Motors
 
 An ESP32 prototype that helps motor operators check readings, spot abnormal conditions and control the motor through a dashboard. We demonstrated live monitoring and remote control to a local motor owner.
 
